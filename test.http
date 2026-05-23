@@ -1,0 +1,69 @@
+### Health Check
+GET http://localhost:3000/health
+
+### 1. Register
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "pass123"
+}
+
+### 2. Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "pass123"
+}
+
+### 3. Get Profile (replace SESSION_ID)
+GET http://localhost:3000/player/alice
+x-session-id: dd963ecd-d922-4848-9fab-7dd0b366b766
+
+### 4. Submit Score
+POST http://localhost:3000/game/score
+Content-Type: application/json
+x-session-id: dd963ecd-d922-4848-9fab-7dd0b366b766
+
+{
+  "score": 9501
+}
+
+### 5. Top Leaderboard
+GET http://localhost:3000/leaderboard/top
+x-session-id: dd963ecd-d922-4848-9fab-7dd0b366b766
+
+### 6. My Rank
+GET http://localhost:3000/leaderboard/me
+x-session-id: dd963ecd-d922-4848-9fab-7dd0b366b766
+
+
+### Register Bob
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "username": "bob",
+  "password": "pass123"
+}
+
+### Login Bob
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "username": "bob",
+  "password": "pass123"
+}
+
+### Bob submits score (replace BOB_SESSION_ID)
+POST http://localhost:3000/game/score
+Content-Type: application/json
+x-session-id: c532a91c-f75d-46a2-90a6-efa7c34310f6
+
+{
+  "score": 12034
+}
